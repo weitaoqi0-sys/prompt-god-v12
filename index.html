@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="提示词之神：图片与视频专业提示词工作台">
+<link rel="manifest" href="manifest.webmanifest">
+<title>提示词之神</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#19263b;--line:#293952;--text:#eef4ff;--muted:#9aabc4;--blue:#5b8cff;--cyan:#5ed6df;--green:#54d6a0;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#172b4b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Noto Sans SC",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:900px;margin:auto;padding:18px 15px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5b8cff,#7a5cff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #466eff55}
+h1{font-size:21px;margin:0;letter-spacing:.5px}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+.pill{font-size:11px;padding:5px 9px;border:1px solid #34506f;border-radius:99px;color:#a9c5ff}
+.hero{padding:21px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,#172a47,#111c2e 65%);margin-bottom:15px}
+.hero h2{font-size:24px;line-height:1.25;margin:0 0 8px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.modebar,.tabs{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+.modebtn,.tab{border:1px solid var(--line);background:#111b2b;color:var(--muted);padding:10px 14px;border-radius:12px}
+.modebtn.active,.tab.active{background:#243c67;border-color:#5b8cff;color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+.card h3{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:12px;color:#b6c5dc;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #334762;background:#0d1727;color:var(--text);border-radius:12px;padding:12px;outline:none}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}
+.primary{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#477cff,#755cff);color:white;font-weight:700;margin-top:14px}
+.secondary{border:1px solid #3a5272;background:#1a2a42;color:#e8f0ff;border-radius:11px;padding:10px 13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hint{font-size:12px;color:var(--muted)}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1524;border:1px solid #2b405c;padding:13px;border-radius:12px;min-height:120px;font-size:13px}
+.hidden{display:none!important}.chip{display:inline-block;background:#1d3150;border:1px solid #35527a;border-radius:99px;padding:5px 9px;margin:3px;font-size:11px;color:#c5d8ff}
+footer{color:#8192aa;text-align:center;font-size:11px;margin-top:22px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero h2{font-size:21px}.app{padding:14px 12px 32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>提示词之神</h1><div class="sub">PROMPT GOD · CREATIVE WORKSPACE</div></div></div>
+ <span class="pill">V1.2 双引擎</span>
+</header>
+<section class="hero">
+ <h2>把一句创意，扩展成导演级视觉提示词。</h2>
+ <p>图片超精细视觉设计 · 视频逐段导演设计 · 本地离线生成</p>
+</section>
+
+<div class="modebar">
+ <button class="modebtn active" id="simpleMode">✦ 极简模式</button>
+ <button class="modebtn" id="proMode">☷ 专业工作台</button>
+</div>
+
+<section id="simplePanel" class="card">
+ <h3>告诉我你想创造什么</h3>
+ <div class="tabs">
+  <button class="tab active" data-kind="image">图片提示词</button>
+  <button class="tab" data-kind="video">视频提示词</button>
+ </div>
+ <label for="idea">用中文描述你的创意</label>
+ <textarea id="idea" placeholder="例如：一个25岁的中国女生在咖啡厅喝咖啡，像朋友用手机随手拍，真实自然……"></textarea>
+ <div class="grid">
+  <div><label for="targetSimple">目标模型</label><select id="targetSimple"><option>Muse</option><option>通用图片模型</option><option>通用视频模型</option><option>DeepSeek（提示词优化）</option><option>通义千问（提示词优化）</option><option>Claude（提示词优化）</option></select></div>
+  <div><label for="languageSimple">输出语言</label><select id="languageSimple"><option>中英文双语</option><option>中文</option><option>English</option></select></div>
+ </div>
+ <button class="primary" id="generateSimple">生成专业提示词</button>
+ <p class="hint">V1.2：图片与视频采用独立的超精细提示词引擎。无需 API，可离线生成；复杂语义推理仍需接入 AI 大脑。</p>
+</section>
+
+<section id="proPanel" class="card hidden">
+ <h3>专业创作设置</h3>
+ <div class="tabs">
+  <button class="tab active" data-kind="image" id="proImageTab">图片</button>
+  <button class="tab" data-kind="video" id="proVideoTab">视频</button>
+ </div>
+ <div class="grid">
+  <div><label>内容类型</label><select id="subject"><option selected>自动识别</option><option>真人写实人物</option><option>动漫角色</option><option>产品与商业广告</option><option>风景与建筑</option><option>美食</option><option>时尚写真</option></select></div>
+  <div><label>人物设定</label><select id="person"><option selected>自动识别 / 不强制指定</option><option>中国成年女性</option><option>日本成年女性</option><option>韩国成年女性</option><option>欧美成年人物</option><option>不指定人物</option></select></div>
+  <div><label>视觉风格</label><select id="style"><option selected>自动匹配</option><option>真实手机随拍</option><option>高真实度摄影</option><option>电影质感</option><option>日系动漫</option><option>韩系商业视觉</option><option>纪录片风格</option></select></div>
+  <div><label>场景</label><select id="scene"><option selected>自动匹配</option><option>普通住宅</option><option>咖啡厅</option><option>城市街道</option><option>海边</option><option>办公室</option><option>影棚</option><option>自定义场景（写在创意描述里）</option></select></div>
+  <div><label>镜头</label><select id="camera"><option selected>自动匹配</option><option>手机前置自拍</option><option>手机后置随手拍</option><option>半身人像</option><option>全身镜头</option><option>面部特写</option><option>固定机位</option><option>电影运动镜头</option></select></div>
+  <div><label>画幅</label><select id="ratio"><option>9:16 竖屏</option><option>16:9 横屏</option><option>1:1 方形</option><option>4:5 竖版</option></select></div>
+  <div><label>细节等级</label><select id="detailLevel"><option value="ultra" selected>导演级·超精细</option><option value="high">专业级·高细节</option></select></div>
+  <div><label>视频帧率</label><select id="fps"><option>24</option><option>25</option><option>30</option><option>60</option></select></div>
+  <div><label>目标模型</label><select id="targetPro"><option>Muse</option><option>通用图片模型</option><option>通用视频模型</option><option>DeepSeek（提示词优化）</option><option>通义千问（提示词优化）</option><option>Claude（提示词优化）</option></select></div>
+  <div><label>视频时长（视频模式）</label><select id="duration"><option>5秒</option><option selected>9秒</option><option>10秒</option><option>15秒</option><option>30秒</option></select></div>
+  <div class="full"><label>补充创意 / 动作 / 服装 / 细节</label><textarea id="details" placeholder="写下你想要的具体效果；不确定的项目可以留空。"></textarea></div>
+ </div>
+ <button class="primary" id="generatePro">生成专业提示词</button>
+</section>
+
+<section class="card" id="multiCard">
+ <h3>多模型版本</h3>
+ <p class="hint">勾选你想比较的目标格式。提示词大脑与生成目标是不同角色：DeepSeek、Qwen、Claude 可用于优化；Muse 可作为生成目标。</p>
+ <div class="grid">
+  <label><input type="checkbox" class="multi" value="Muse" checked style="width:auto"> Muse 格式</label>
+  <label><input type="checkbox" class="multi" value="通用图片/视频模型" checked style="width:auto"> 通用模型格式</label>
+  <label><input type="checkbox" class="multi" value="DeepSeek 优化版" style="width:auto"> DeepSeek 优化版</label>
+  <label><input type="checkbox" class="multi" value="通义千问优化版" style="width:auto"> 通义千问优化版</label>
+  <label><input type="checkbox" class="multi" value="Claude 优化版" style="width:auto"> Claude 优化版</label>
+ </div>
+ <button class="secondary" id="generateMulti">生成多模型版本</button>
+</section>
+
+<section class="card">
+ <h3>专业提示词输出</h3>
+ <div class="hint" id="status">等待输入创意</div>
+ <label>中文提示词</label><div class="output" id="outCN">生成后将在这里显示中文提示词。</div>
+ <div class="actions"><button class="secondary" id="copyCN">复制中文</button></div>
+ <label>English prompt</label><div class="output" id="outEN">Your English prompt will appear here.</div>
+ <div class="actions"><button class="secondary" id="copyEN">复制英文</button></div>
+ <label>负面提示词 / Negative prompt</label><div class="output" id="outNeg">生成后显示对应的负面提示词。</div>
+ <div class="actions"><button class="secondary" id="copyNeg">复制负面提示词</button><button class="secondary" id="save">保存到本机历史</button></div>
+</section>
+<section class="card"><h3>本地知识库与 GitHub 参考</h3><p class="hint">本版本内置分层视觉设计规则、镜头摄影规则、动作时间轴与质量检查。GitHub 当前仍为参考入口，尚未实现仓库自动同步。</p><p><b>Prompt Engineering Guide</b><br><a href="https://github.com/dair-ai/Prompt-Engineering-Guide" target="_blank" rel="noopener">GitHub 项目地址</a> · MIT 许可的提示词工程学习指南。</p><p><b>prompts.chat</b><br><a href="https://github.com/f/prompts.chat" target="_blank" rel="noopener">GitHub 项目地址</a> · 开源提示词库，代码与提示词数据分别有许可说明。</p><p class="hint">下一阶段将加入许可审核、GitHub 仓库同步、知识解析分类、离线检索与提示词组合。</p></section>
+<section class="card">
+ <h3>本机创作历史</h3><div id="history" class="hint">暂无历史记录。</div>
+</section>
+<footer>提示词之神 V1.2 · 本地规则引擎 · 无需 API</footer>
+</div>
+<script src="engine.js"></script>
+</body></html>
